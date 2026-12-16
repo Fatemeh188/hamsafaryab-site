@@ -1,0 +1,5 @@
+# سیاست افشای مسئولانه‌ی آسیب‌پذیری — پیش از استقرار، مقادیر را با واقعی جایگزین کنید.
+Contact: mailto:security@CHANGE-ME.example
+Expires: 2027-11-10T00:00:00.000Z
+Preferred-Languages: fa, en
+Canonical: https://CHANGE-ME.example/.well-known/security.txt
