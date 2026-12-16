@@ -12,7 +12,7 @@ let cached: Promise<Container> | undefined;
 /** فقط برای تست */
 export function setContainerForTests(c: Container | undefined): void {
   override = c;
-  cached = undefined;
+  cached = undefined; 
 }
 
 /** وابستگی‌ها یک‌بار ساخته می‌شوند. کلاینت دیتابیس به‌صورت lazy بارگذاری می‌شود. */
