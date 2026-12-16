@@ -28,7 +28,8 @@ async function build(): Promise<Container> {
   const { DrizzleStore } = await import("./db/store");
   const limiter: RateLimiter =
     env.redisRestUrl && env.redisRestToken ? new UpstashRateLimiter(env.redisRestUrl, env.redisRestToken) : new MemoryRateLimiter();
-  if (!(env.redisRestUrl && env.redisRestToken) && env.appEnv !== "local" && env.appEnv !== "test") {
+  const memoryLimiterAllowed = env.appEnv === "local" || env.appEnv === "test" || (env.appEnv === "preview" && env.mockSmsEnabled);
+if (!(env.redisRestUrl && env.redisRestToken) && !memoryLimiterAllowed) {
     throw new Error("محدودساز نرخ مبتنی بر Redis در این محیط لازم است");
   }
   return {
