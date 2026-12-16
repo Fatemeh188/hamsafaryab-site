@@ -1,0 +1,19 @@
+# Postgres + PostGIS برای توسعه‌ی محلی:  docker compose up -d
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: hamsafaryab
+      POSTGRES_PASSWORD: hamsafaryab_dev_only
+      POSTGRES_DB: hamsafaryab
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hamsafaryab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  dbdata:
