@@ -142,7 +142,7 @@ export class DrizzleStore implements Store {
   // ---- پروفایل ----
   async getProfile(userId: string): Promise<ProfileRecord | null> {
     const [r] = await this.db.select().from(t.studentProfiles).where(eq(t.studentProfiles.userId, userId)).limit(1);
-    return r ?? null;
+    return (r as ProfileRecord | undefined) ?? null;
   }
   async upsertProfile(p: ProfileRecord): Promise<void> {
     try {
