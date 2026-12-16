@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# آپلودهای محلی توسعه (مدارک احراز) — هرگز commit نشود
+.data/
+tsconfig.tsbuildinfo
