@@ -110,6 +110,9 @@ export function createStorage(env: Env): StorageProvider {
   if (env.storageProvider === "memory") return new MemoryStorage();
   if (env.storageProvider === "local") return new LocalFsStorage(join(process.cwd(), ".data", "uploads"));
   const s = env.storage;
-  if (!s.endpoint || !s.bucketPrivate || !s.accessKeyId || !s.secretAccessKey) throw new Error("پیکربندی S3 ناقص است");
+  if (!s.endpoint || !s.bucketPrivate || !s.accessKeyId || !s.secretAccessKey) {
+  if (env.appEnv === "preview" && env.mockSmsEnabled) return new MemoryStorage();
+  throw new Error("پیکربندی S3 ناقص است");
+}
   return new S3Storage({ endpoint: s.endpoint, region: s.region, bucket: s.bucketPrivate, accessKeyId: s.accessKeyId, secretAccessKey: s.secretAccessKey });
 }
