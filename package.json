@@ -1,0 +1,46 @@
+{
+  "name": "hamsafaryab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "همسفریاب — پلتفرم هم‌سفری دانشجویی",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"tests/unit/**/*.test.ts\"",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "db:extensions": "tsx scripts/db-extensions.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "icons": "node scripts/make-icons.mjs",
+    "db:harden": "tsx scripts/db-harden.ts",
+    "db:seed": "tsx scripts/seed-universities.ts",
+    "admin": "tsx scripts/admin.ts",
+    "demo": "tsx scripts/seed-demo.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.0",
+    "next": "^16.0.0",
+    "pg": "^8.13.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "drizzle-kit": "^0.31.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
